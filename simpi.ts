@@ -18,7 +18,7 @@ function randomPoint(sideLength: number): Point2D {
   };
 }
 
-function simulatePi(times: number): number {
+export function simulatePi(times: number): number {
   const side: number = 1000;
   const radius = side / 2;
   const center: Point2D = { x: radius, y: radius };
@@ -35,9 +35,4 @@ function simulatePi(times: number): number {
   }
 
   return (4 * inside) / (inside + outside);
-}
-
-for (const n of [1, 10, 100, 1000, 1e4, 1e5, 1e6, 1e7, 1e8]) {
-  const pi = simulatePi(n);
-  console.log(`n=${n}, π=${pi}`);
 }

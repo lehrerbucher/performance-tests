@@ -1,5 +1,11 @@
 {
-  "tasks": {},
+  "tasks": {
+    "prof:frequency": "deno run --cpu-prof --cpu-prof-flamegraph frequency_demo.ts",
+    "prof:primes": "deno run --cpu-prof --cpu-prof-flamegraph primes_demo.ts",
+    "prof:simpi": "deno run --cpu-prof --cpu-prof-flamegraph simpi_demo.ts",
+    "prof:sets": "deno run --cpu-prof --cpu-prof-flamegraph sets_demo.ts",
+    "prof:spam": "deno run --cpu-prof --cpu-prof-flamegraph spam_demo.ts"
+  },
   "imports": {
     "@std/assert": "jsr:@std/assert@1"
   }
