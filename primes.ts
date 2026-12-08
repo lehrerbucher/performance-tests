@@ -1,12 +1,4 @@
 export function findPrimes(limit: number): Array<number> {
-  const isPrime = (x: number) => {
-    for (let i = 2; i < x; i++) {
-      if (x % i == 0) {
-        return false;
-      }
-    }
-    return true;
-  };
   const primes = [];
   for (let i = 2; i <= limit; i++) {
     if (isPrime(i)) {
@@ -14,6 +6,19 @@ export function findPrimes(limit: number): Array<number> {
     }
   }
   return primes;
+}
+
+function isPrime(x: number) {
+  for (let i = 2; i < x; i++) {
+    if (isDivisible(x, i)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isDivisible(p: number, q: number): boolean {
+  return p % q == 0;
 }
 
 export function factorize(n: number): Array<number> {
@@ -27,7 +32,7 @@ export function factorize(n: number): Array<number> {
   let [prime, ...primes] = primesUpToN;
   const factors = [];
   do {
-    if (n % prime == 0) {
+    if (isDivisible(n, prime)) {
       factors.push(prime);
       n /= prime;
     } else {

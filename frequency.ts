@@ -1,6 +1,3 @@
-const aCharCode = "a".charCodeAt(0);
-const zCharCode = "z".charCodeAt(0);
-
 type Frequency = {
   letter: string;
   count: number;
@@ -9,8 +6,7 @@ type Frequency = {
 export function letterFrequency(text: string) {
   const frequencies: Array<Frequency> = [];
   for (const letter of text.toLowerCase()) {
-    const charCode = letter.charCodeAt(0);
-    if (charCode < aCharCode || charCode > zCharCode) {
+    if (isAlphabetic(letter)) {
       continue;
     }
     let found = false;
@@ -26,4 +22,11 @@ export function letterFrequency(text: string) {
     }
   }
   return frequencies.toSorted((a, b) => a.letter.localeCompare(b.letter));
+}
+
+function isAlphabetic(letter: string): boolean {
+  const charCode = letter.charCodeAt(0);
+  const aCharCode = "a".charCodeAt(0);
+  const zCharCode = "z".charCodeAt(0);
+  return charCode < aCharCode || charCode > zCharCode;
 }

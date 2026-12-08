@@ -44,15 +44,23 @@ export function classify(message: string): number {
   const nWords = words.length;
   let suspiciousWords = 0;
   for (const w of words) {
-    const pattern = new RegExp(/([a-z]+)/, "i");
-    const lettersOnly = w.match(pattern);
-    if (lettersOnly === null) {
-      continue;
-    }
-    const match = lettersOnly[0];
-    if (spamWords.includes(match.toLowerCase())) {
+    if (isSuspiciousWord(w)) {
       suspiciousWords++;
     }
   }
   return suspiciousWords / nWords;
+}
+
+function isSuspiciousWord(word: string): boolean {
+  const match = matchLettersOnly(word);
+  if (match == "") {
+    return false;
+  }
+  return spamWords.includes(match.toLowerCase());
+}
+
+function matchLettersOnly(word: string): string {
+  const pattern = new RegExp(/([a-z]+)/, "i");
+  const lettersOnly = word.match(pattern);
+  return lettersOnly == null ? "" : lettersOnly[0];
 }
